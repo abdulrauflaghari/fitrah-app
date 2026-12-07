@@ -1,0 +1,22 @@
+---
+description: Require mobile-responsive UI for all frontend development
+alwaysApply: true
+---
+
+# Mobile-responsive development
+
+Every UI change in this project must work on mobile, tablet, and desktop.
+
+## Requirements
+
+- Use mobile-first CSS: base styles for small screens, then `sm:`, `md:`, `lg:`, and `xl:` breakpoints (or equivalent media queries in CSS modules).
+- Avoid fixed widths that break on narrow viewports; prefer `max-width`, `%`, `min()`, and fluid typography.
+- Test layout at roughly 375px, 768px, and 1280px when adding or changing pages and components.
+- Navigation, grids, and carousels must remain usable with touch targets at least 44×44px where interactive.
+- Images and media use responsive sizing (`fill` + `sizes`, or `width: 100%` in CSS).
+
+## Fitrah patterns
+
+- Reuse existing section CSS in `src/styles/` (e.g. `fitrah-home.css`, `fitrah-about.css`, `fitrah-courses.css`) which already include breakpoint rules.
+- Match `HomeNavbar` mobile menu behavior for new top-level pages.
+- Do not ship horizontal overflow on body; use `overflow-hidden` on decorative sections only when needed.

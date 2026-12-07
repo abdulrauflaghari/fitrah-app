@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CoursesFeaturesSection } from "@/components/courses/courses-features-section";
+import { CoursesHeroSection } from "@/components/courses/courses-hero-section";
+import { EnrichmentSection } from "@/components/courses/enrichment-section";
+import { CtaSection } from "@/components/home/cta-section";
+import { HomeFooter } from "@/components/home/home-footer";
+import { ProgramsSection } from "@/components/home/programs-section";
+import { WhatsAppFloat } from "@/components/home/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Courses",
-  description: "Explore Fitrah Academy programs.",
+  title: {
+    absolute: "Courses | Fitrah Academy - Quran & Islamic Learning Programs",
+  },
+  description:
+    "Explore Fitrah Academy Quran, Arabic, and Islamic learning programs with certified tutors, structured curriculum, and enrichment courses.",
 };
 
 export default function CoursesPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-24 text-center">
-      <h1 className="text-3xl font-bold text-primary">Courses</h1>
-      <p className="mt-4 text-neutral-400">
-        Course catalog page coming soon. View programs on the{" "}
-        <Link href="/" className="text-gold underline">
-          home page
-        </Link>
-        .
-      </p>
-    </main>
+    <>
+      <WhatsAppFloat />
+      <CoursesHeroSection />
+      <CoursesFeaturesSection />
+      <ProgramsSection />
+      <EnrichmentSection />
+      <CtaSection />
+      <HomeFooter />
+    </>
   );
 }
