@@ -2,6 +2,8 @@
 @import "../styles/fitrah-home.css";
 @import "../styles/fitrah-about.css";
 @import "../styles/fitrah-courses.css";
+@import "../styles/fitrah-contact.css";
+@import "../styles/fitrah-testimonials.css";
 
 :root {
   --background: #eeece6;

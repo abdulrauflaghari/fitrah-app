@@ -7,9 +7,17 @@ import { useState } from "react";
 import { mainNav } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
-export function HomeNavbar() {
+type HomeNavbarProps = {
+  /** Contact page: show Contact in the center nav (matches fitrah-academy.com/contact). */
+  embedContactInNav?: boolean;
+};
+
+export function HomeNavbar({ embedContactInNav = false }: HomeNavbarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const navItems = embedContactInNav
+    ? [...mainNav, { label: "Contact", href: "/contact" }]
+    : mainNav;
 
   return (
     <header className="relative z-50 w-full rounded-b-[32px] shadow-navbar">
@@ -20,7 +28,7 @@ export function HomeNavbar() {
           </Link>
 
           <nav className="hidden flex-1 items-center justify-center gap-12 lg:flex">
-            {mainNav.map((item) => {
+            {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
@@ -39,12 +47,19 @@ export function HomeNavbar() {
             })}
           </nav>
 
-          <Link
-            href="/contact"
-            className="hidden h-[44px] w-32 items-center justify-center rounded-[3px] border-b-2 border-gold text-base font-bold text-neutral-50 transition-colors duration-200 hover:bg-gold/10 lg:flex"
-          >
-            Contact
-          </Link>
+          {!embedContactInNav ? (
+            <Link
+              href="/contact"
+              className={cn(
+                "hidden h-[44px] w-32 items-center justify-center rounded-[3px] border-b-2 border-gold text-base font-bold text-neutral-50 transition-colors duration-200 hover:bg-gold/10 lg:flex",
+                pathname === "/contact" && "bg-gold/10",
+              )}
+            >
+              Contact
+            </Link>
+          ) : (
+            <span className="hidden w-32 lg:block" aria-hidden />
+          )}
 
           <button
             type="button"
@@ -81,7 +96,7 @@ export function HomeNavbar() {
           )}
         >
           <div className="mt-4 flex flex-col items-center gap-5 border-t border-gold/20 py-6 sm:gap-6 sm:py-8">
-            {mainNav.map((item) => {
+            {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
@@ -99,13 +114,15 @@ export function HomeNavbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="flex h-[44px] w-32 items-center justify-center rounded-[3px] border-b-2 border-gold text-base font-bold text-neutral-50"
-            >
-              Contact
-            </Link>
+            {!embedContactInNav ? (
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="flex h-[44px] w-32 items-center justify-center rounded-[3px] border-b-2 border-gold text-base font-bold text-neutral-50"
+              >
+                Contact
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

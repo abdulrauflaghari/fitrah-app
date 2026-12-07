@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
-import { ContactPageSections } from "@/components/contact/contact-sections";
+import { ContactSection } from "@/components/contact/contact-section";
+import { HomeFooter } from "@/components/home/home-footer";
+import { WhatsAppFloat } from "@/components/home/whatsapp-float";
 
 export const metadata: Metadata = {
-  title: "Contact | Fitrah Academy",
-  description: "Start your child's Islamic journey — contact our team.",
+  title: {
+    absolute:
+      "Contact Us | Fitrah Academy – Start Your Child's Islamic Journey",
+  },
+  description: "Learn Quran Online",
 };
 
 export default function ContactPage() {
-  return <ContactPageSections />;
+  return (
+    <>
+      <WhatsAppFloat />
+      <ContactSection />
+      <HomeFooter />
+    </>
+  );
 }
