@@ -4,6 +4,8 @@
 @import "../styles/fitrah-courses.css";
 @import "../styles/fitrah-contact.css";
 @import "../styles/fitrah-testimonials.css";
+@import "../styles/fitrah-hero-reveal.css";
+@import "../styles/fitrah-arabic-ayah.css";
 
 :root {
   --background: #eeece6;

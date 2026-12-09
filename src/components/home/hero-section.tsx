@@ -1,9 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { homeHero } from "@/content/home";
 import { HomeNavbar } from "@/components/home/home-navbar";
+import { ArabicAyah } from "@/components/shared/arabic-ayah";
+import { useMountReveal } from "@/hooks/use-mount-reveal";
+import { cn } from "@/lib/utils";
 
 export function HeroSection() {
+  const ready = useMountReveal();
   const { arabicQuote, title, subtitle, description, trustLine, activeStudents } =
     homeHero;
 
@@ -26,23 +32,45 @@ export function HeroSection() {
         <div className="flex flex-grow items-start min-[1200px]:items-center">
           <div className="mx-auto w-full max-w-[1280px] px-4 pt-8 pb-12 sm:px-8 md:px-12 min-[1200px]:px-[120px] min-[1200px]:pt-10 min-[1200px]:pb-0">
             <div className="flex w-full flex-col items-center gap-8 md:gap-10 min-[1200px]:flex-row min-[1200px]:gap-12">
-              <div className="hero-fadeUp hero-show flex w-full items-center justify-center rounded-[24px] bg-[rgba(162,156,123,0.1)] px-4 py-4 min-[1200px]:hidden">
-                <p className="text-center font-serif text-[22px] leading-relaxed text-gold sm:text-[26px]">
-                  {arabicQuote}
-                </p>
+              <div
+                className={cn(
+                  "hero-fadeUp flex w-full items-center justify-center min-[1200px]:hidden",
+                  ready && "hero-show",
+                )}
+                style={{ transitionDelay: "0.05s" }}
+              >
+                <ArabicAyah
+                  text={arabicQuote}
+                  active={ready}
+                  size="sm"
+                  baseDelay={0.2}
+                  wordStagger={0.1}
+                />
               </div>
 
               <div className="order-1 flex w-full flex-1 flex-col items-start gap-8 min-[1200px]:order-1 min-[1200px]:gap-16">
-                <div
-                  className="hero-fadeUp hero-show flex w-full flex-col gap-6 min-[1200px]:gap-8"
-                  style={{ transitionDelay: "0.1s" }}
-                >
+                <div className="flex w-full flex-col gap-6 min-[1200px]:gap-8">
                   <h1 className="text-[32px] leading-[120%] font-bold tracking-[-0.03em] text-neutral-50 sm:text-[38px] md:text-[44px] min-[1200px]:text-[45px]">
-                    {title}
-                    <br />
-                    <span>{subtitle}</span>
+                    <span
+                      className={cn("hero-headingLine", ready && "hero-show")}
+                      style={{ transitionDelay: "0.12s" }}
+                    >
+                      {title}
+                    </span>
+                    <span
+                      className={cn("hero-headingLine", ready && "hero-show")}
+                      style={{ transitionDelay: "0.22s" }}
+                    >
+                      {subtitle}
+                    </span>
                   </h1>
-                  <div className="flex flex-col gap-4">
+                  <div
+                    className={cn(
+                      "hero-fadeUp flex w-full flex-col gap-4",
+                      ready && "hero-show",
+                    )}
+                    style={{ transitionDelay: "0.32s" }}
+                  >
                     <p className="text-[15px] leading-[150%] text-neutral-100 sm:text-[16px] min-[1200px]:text-[18px]">
                       {description}
                     </p>
@@ -62,8 +90,11 @@ export function HeroSection() {
                 </div>
 
                 <div
-                  className="hero-fadeUp hero-show flex w-full flex-col gap-4 min-[1200px]:flex-row min-[1200px]:gap-8"
-                  style={{ transitionDelay: "0.3s" }}
+                  className={cn(
+                    "hero-fadeUp flex w-full flex-col gap-4 min-[1200px]:flex-row min-[1200px]:gap-8",
+                    ready && "hero-show",
+                  )}
+                  style={{ transitionDelay: "0.45s" }}
                 >
                   <Link href="/contact" className="w-full min-[1200px]:w-auto">
                     <button
@@ -86,24 +117,42 @@ export function HeroSection() {
 
               <div className="order-2 hidden w-[367px] shrink-0 flex-col items-center gap-6 pt-4 min-[1200px]:flex">
                 <div
-                  className="hero-fadeUp hero-show flex h-[97px] w-full items-center justify-center rounded-[24px] bg-[rgba(162,156,123,0.1)] px-4"
+                  className={cn(
+                    "hero-fadeUp flex w-full items-center justify-center",
+                    ready && "hero-show",
+                  )}
                   style={{ transitionDelay: "0.2s" }}
                 >
-                  <p className="text-center font-serif text-[32px] leading-relaxed text-gold">
-                    {arabicQuote}
-                  </p>
-                </div>
-                <div className="hero-float w-full pl-6">
-                  <Image
-                    src="/images/hero-student.png"
-                    alt="Student reading the Quran"
-                    width={319}
-                    height={417}
-                    className="h-auto w-full object-cover"
-                    priority
+                  <ArabicAyah
+                    text={arabicQuote}
+                    active={ready}
+                    size="lg"
+                    baseDelay={0.35}
+                    wordStagger={0.12}
                   />
                 </div>
-                <div className="relative mt-[-49px] flex w-full justify-center">
+                <div
+                  className={cn("hero-imageReveal w-full pl-6", ready && "hero-show")}
+                  style={{ transitionDelay: "0.38s" }}
+                >
+                  <div className="hero-float w-full">
+                    <Image
+                      src="/images/hero-student.png"
+                      alt="Student reading the Quran"
+                      width={319}
+                      height={417}
+                      className="h-auto w-full object-cover"
+                      priority
+                    />
+                  </div>
+                </div>
+                <div
+                  className={cn(
+                    "hero-fadeUp relative mt-[-49px] flex w-full justify-center",
+                    ready && "hero-show",
+                  )}
+                  style={{ transitionDelay: "0.55s" }}
+                >
                   <div className="relative h-[106px] w-[367px]">
                     <Image
                       src="/svg/badge-vector.svg"

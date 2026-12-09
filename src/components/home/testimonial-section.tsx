@@ -1,9 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import { testimonials } from "@/content/home";
+import { useInView } from "@/hooks/use-in-view";
+import { cn } from "@/lib/utils";
+
+const headingLines = ["Loved by", "Muslim", "families"];
 
 export function TestimonialSection() {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
     <section
+      ref={ref}
       className="w-full bg-cream pt-24 pb-16 md:pb-24"
       aria-labelledby="testimonials-heading"
     >
@@ -11,9 +20,20 @@ export function TestimonialSection() {
         <div className="flex flex-col items-center gap-3 text-center">
           <h2
             id="testimonials-heading"
-            className="testimonial-fadeUp testimonial-show max-w-[280px] text-[32px] leading-[120%] font-bold text-neutral-500 sm:max-w-none sm:text-[40px] lg:text-[48px]"
+            className={cn(
+              "testimonial-heading max-w-[280px] text-[32px] leading-[120%] font-bold text-neutral-500 sm:max-w-none sm:text-[40px] lg:text-[48px]",
+              inView && "testimonial-show",
+            )}
           >
-            Loved by Muslim families
+            {headingLines.map((line, index) => (
+              <span
+                key={line}
+                className="testimonial-headingLine block"
+                style={{ transitionDelay: `${index * 0.1}s` }}
+              >
+                {line}
+              </span>
+            ))}
           </h2>
         </div>
 
@@ -21,7 +41,7 @@ export function TestimonialSection() {
           {testimonials.map((item) => (
             <article
               key={item.name}
-              className="testimonial-card testimonial-show"
+              className={cn("testimonial-card", inView && "testimonial-show")}
               style={{ transitionDelay: item.delay }}
             >
               <Image
