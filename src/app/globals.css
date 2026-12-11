@@ -2,6 +2,7 @@
 @import "../styles/fitrah-home.css";
 @import "../styles/fitrah-about.css";
 @import "../styles/fitrah-courses.css";
+@import "../styles/fitrah-pricing.css";
 @import "../styles/fitrah-contact.css";
 @import "../styles/fitrah-testimonials.css";
 @import "../styles/fitrah-hero-reveal.css";
@@ -31,4 +32,15 @@ body {
   background: var(--color-cream);
   color: var(--color-neutral-500);
   font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 }

@@ -1,0 +1,1 @@
+export { siteConfig, mainNav, footerCompanyLinks } from "@/content/navigation";

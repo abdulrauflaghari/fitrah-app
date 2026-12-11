@@ -43,8 +43,8 @@ function PlanCard({
           </li>
         ))}
       </ul>
-      <div className="pricing-priceWrapper">
-        <span className="pricing-price">{plan.price}</span>
+      <div className="pricing-priceWrapper pricing-priceWrapperPending">
+        <span className="pricing-price pricing-pricePending">{plan.price}</span>
         <span className="pricing-pricePeriod">{plan.period}</span>
       </div>
     </div>

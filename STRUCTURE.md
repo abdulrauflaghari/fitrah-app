@@ -1,48 +1,96 @@
-# Fitrah Academy — Frontend folder structure
+# Fitrah Academy — Frontend structure
 
-Mirror of [fitrah-academy.com](https://www.fitrah-academy.com/) using **Next.js App Router**, **TypeScript**, and **Tailwind CSS**.
+Mirror of [fitrah-academy.com](https://www.fitrah-academy.com/) using **Next.js App Router**, **React**, **TypeScript/JSX**, and **Tailwind CSS**.
+
+## Architecture (current)
+
+- **Next.js** owns the real browser URL (`src/app/[[...slug]]/page.tsx` optional catch-all).
+- **React Router** (`MemoryRouter` in `src/frontend/App.jsx`) mirrors the Next pathname for page composition and `useParams` (course slugs).
+- Marketing UI lives in `src/views/*` and `src/components/*`.
+- Demo/CMS-ready copy lives in `src/content/*` (no presentation logic).
+
+Do **not** migrate to Vite. Keep the hybrid router unless a dedicated App Router migration is approved.
 
 ```
 fitrah-app/
-├── public/
-│   ├── images/
-│   │   ├── branding/       # logo, favicon
-│   │   ├── hero/           # home hero
-│   │   ├── programs/       # program icons/illustrations
-│   │   └── team/           # teacher photos
-│   └── icons/
+├── public/                 # Static images, icons, SVG
 ├── src/
-│   ├── app/                  # Routes (one folder = one URL)
-│   │   ├── layout.tsx        # Root layout, fonts, metadata
-│   │   ├── page.tsx          # / — Home
-│   │   ├── about/page.tsx    # /about
-│   │   ├── pricing/page.tsx  # /pricing
-│   │   └── contact/page.tsx  # /contact
+│   ├── app/
+│   │   ├── layout.tsx      # Fonts, default + Open Graph metadata
+│   │   ├── globals.css     # Tailwind + Fitrah CSS imports
+│   │   ├── not-found.tsx   # HTTP 404 shell
+│   │   └── [[...slug]]/    # Catch-all route + generateMetadata
 │   ├── components/
-│   │   ├── layout/           # Header, Footer, shared shell
-│   │   ├── home/             # Landing page sections
+│   │   ├── home/           # Home sections, navbar, footer, WhatsApp
 │   │   ├── about/
+│   │   ├── courses/        # Course list/detail, Tarbiya, Names of Allah
 │   │   ├── pricing/
 │   │   ├── contact/
-│   │   ├── shared/           # Cross-page blocks (FAQ, headings)
-│   │   └── ui/               # Reusable primitives (Button, Card)
-│   ├── content/              # Static copy & data (no UI)
-│   ├── lib/                  # Helpers (e.g. class names)
-│   └── types/                # Shared TypeScript types
-└── STRUCTURE.md              # This file
+│   │   └── shared/         # FAQ accordion, loading, branded 404, Arabic ayah
+│   ├── content/            # Centralized demo data (Strapi-ready)
+│   ├── views/              # Page compositions wired by the frontend router
+│   ├── frontend/           # Client app loader, RR route map, thin page wrappers
+│   ├── lib/                # Path helpers, contact config, utils
+│   ├── hooks/
+│   ├── styles/             # Fitrah section CSS (home, about, courses, pricing…)
+│   └── types/
+├── STRUCTURE.md
+├── package.json
+└── AGENTS.md               # Next.js agent notes for this install
 ```
 
-## Page → section map
+## Routes
 
-| Route | Site sections to build |
-|-------|-------------------------|
-| `/` | Hero, Achievements, Why Choose, Programs, Methodology, Testimonial, Pricing preview, FAQ, CTA |
-| `/about` | Hero, Purpose/Mission/Vision, Story, Philosophy, Teachers, FAQ |
-| `/pricing` | Hero, Plans (duration toggle), What's included, FAQ, CTA |
-| `/contact` | Hero, Contact info, Request form |
+| Path | View / behavior |
+|------|-----------------|
+| `/` | `HomeView` |
+| `/about` | `AboutView` |
+| `/courses` | `CoursesView` |
+| `/courses/:slug` | `CourseDetailView` (core, enrichment, Tarbiya, Names of Allah) |
+| `/pricing` | `PricingView` |
+| `/contact` | `ContactView` (enrollment form) |
+| Unknown | Next `notFound()` → branded 404 |
+
+## Content modules (`src/content`)
+
+| File | Data |
+|------|------|
+| `navigation.ts` | Site config, nav, footer, social |
+| `home.ts` | Hero, programs, methodology, testimonials, home pricing preview |
+| `about.ts` | About page copy |
+| `courses.ts` | Courses hero, features, enrichment |
+| `course-catalog.ts` | Unified course slugs for detail routes |
+| `tarbiya.ts` | Kids Tarbiya modules/sessions (`isActive`) |
+| `names-of-allah.ts` | 18 names sessions |
+| `pricing.ts` | Nazra plans, fees pending label, included features |
+| `faq.ts` | Shared FAQ items |
+| `contact.ts` | Form copy + enrollment field options |
+| `site-meta.ts` | Titles / descriptions / Open Graph helpers |
+| `index.ts` | Barrel export for CMS wiring later |
+
+## Shared chrome
+
+- **Navbar:** `HomeNavbar` (used in heroes)
+- **Footer:** `HomeFooter`
+- **WhatsApp:** `WhatsAppFloat` → `getWhatsAppUrl()` from `lib/contact-config.ts`
+- **FAQ:** `FaqAccordion`
+- **404:** `BrandNotFound`
+- **Pricing card (page):** `components/pricing/pricing-card.tsx`
+- **Course cards:** `program-course-card`, `enrichment-course-card`
+
+## Development commands
+
+```bash
+npm.cmd run dev      # local development
+npm.cmd run build    # production build
+npm.cmd run start    # serve production build
+npm.cmd run lint     # ESLint
+```
 
 ## Conventions
 
-- **Content** lives in `src/content/*.ts` — components only render.
-- **Images** go under `public/images/` and are referenced as `/images/...`.
-- **New shared UI** → `src/components/ui/`; **page-specific** → `home/`, `about/`, etc.
+- Prefer editing **content** files for copy/fees/modules — not JSX strings.
+- Images under `public/` as `/images/...`, `/icons/...`, `/svg/...`.
+- Mobile-first; reuse Fitrah CSS in `src/styles/`.
+- EmailJS uses only `NEXT_PUBLIC_EMAILJS_*` public keys when configured.
+- Do not invent fees or contact details; use pending labels.

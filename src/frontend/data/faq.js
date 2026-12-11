@@ -1,0 +1,1 @@
+export { commonFaq as faqItems } from "@/content/faq";

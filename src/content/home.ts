@@ -1,4 +1,9 @@
 import type { Program } from "@/types";
+import {
+  FEE_TO_BE_ANNOUNCED,
+  planFeatures as pricingPlanFeatures,
+  pricingPagePlans,
+} from "@/content/pricing";
 
 export const homeHero = {
   arabicQuote: "فِطْرَةَ اللهِ الَّتِي فَطَر النَّاسَ عَلَيْها",
@@ -170,35 +175,14 @@ export const testimonials = [
   },
 ];
 
-export const homePricingPlans = [
-  {
-    id: "monthly",
-    name: "Monthly Plan",
-    frequency: "Full Month Support",
-    price: "$270",
-    period: "/ month",
-    featured: false,
-  },
-  {
-    id: "basic",
-    name: "Basic Plan",
-    frequency: "1 Day / Week",
-    price: "$40",
-    period: "/ month",
-    featured: true,
-  },
-  {
-    id: "dual",
-    name: "Dual Plan",
-    frequency: "2 Days / Week",
-    price: "$80",
-    period: "/ month",
-    featured: false,
-  },
-];
+/** Home pricing preview — mirrors Nazra plans; fees stay pending. */
+export const homePricingPlans = pricingPagePlans.slice(0, 3).map((plan, index) => ({
+  id: plan.id,
+  name: plan.name,
+  frequency: plan.frequency,
+  price: FEE_TO_BE_ANNOUNCED,
+  period: "/ month",
+  featured: index === 1,
+}));
 
-export const planFeatures = [
-  "Live one-on-one classes with certified teachers",
-  "Quran, Arabic, and Islamic studies lessons",
-  "Flexible scheduling designed for busy families",
-];
+export const planFeatures = pricingPlanFeatures;

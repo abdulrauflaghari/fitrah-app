@@ -1,5 +1,7 @@
-import Image from "next/image";
-import { programs } from "@/content/home";
+import { courseCatalog } from "@/content/course-catalog";
+import { ProgramCourseCard } from "@/components/courses/program-course-card";
+
+const corePrograms = courseCatalog.filter((course) => course.kind === "core");
 
 export function ProgramsSection() {
   return (
@@ -29,52 +31,15 @@ export function ProgramsSection() {
         </div>
 
         <div className="programs-grid">
-          {programs.map((program, index) => (
-            <ProgramCard
+          {corePrograms.map((program, index) => (
+            <ProgramCourseCard
               key={program.id}
-              program={program}
+              course={program}
               delay={`${index * 0.08}s`}
             />
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function ProgramCard({
-  program,
-  delay,
-}: {
-  program: (typeof programs)[0];
-  delay: string;
-}) {
-  return (
-    <div
-      className="programs-card programs-show"
-      style={{ transitionDelay: delay }}
-    >
-      <div className="programs-imageWrapper">
-        <Image
-          src={program.image}
-          alt={program.title}
-          fill
-          className="programs-cardImg"
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 516px"
-        />
-        <span className="programs-badge">{program.badge}</span>
-      </div>
-      <div className="programs-content">
-        <h3 className="programs-title">{program.title}</h3>
-        <ul className="programs-features">
-          {program.benefits.map((benefit) => (
-            <li key={benefit}>
-              <span className="programs-check">✓</span>
-              <span>{benefit}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
   );
 }

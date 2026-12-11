@@ -52,12 +52,12 @@ export const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/201044142473",
+    href: `https://wa.me/${siteConfig.whatsapp}`,
     icon: "/icons/social-whatsapp.svg",
   },
   {
     label: "Gmail",
-    href: "mailto:fitrahacademy100@gmail.com",
+    href: `mailto:${siteConfig.contactEmail}`,
     icon: "/icons/social-gmail.svg",
   },
 ];

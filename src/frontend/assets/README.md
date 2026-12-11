@@ -1,0 +1,1 @@
+Static files live in `public/`. Import paths from this folder in components via `/images/...`, `/icons/...`, etc.

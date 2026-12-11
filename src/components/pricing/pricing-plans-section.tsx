@@ -2,65 +2,16 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PricingCard } from "@/components/pricing/pricing-card";
 import {
   pricingPagePlans,
+  pricingSectionCopy,
   sessionDurations,
   type SessionDuration,
 } from "@/content/pricing";
 
 type SlidePhase = "idle" | "exit" | "enter";
 type SlideDirection = "left" | "right";
-
-function CheckIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-      <circle cx="6" cy="6" r="5.5" stroke="#A29C7B" strokeWidth="1" />
-      <path
-        d="M3.5 6L5.2 7.8L8.5 4.5"
-        stroke="#A29C7B"
-        strokeWidth="1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function PlanCard({
-  plan,
-  featured,
-  activeDuration,
-}: {
-  plan: (typeof pricingPagePlans)[0];
-  featured: boolean;
-  activeDuration: SessionDuration;
-}) {
-  return (
-    <div
-      className={
-        featured
-          ? "pricing-card pricing-cardFeatured"
-          : "pricing-card pricing-cardNormal"
-      }
-    >
-      <span className="pricing-badge">{plan.badge}</span>
-      <h3 className="pricing-cardTitle">{plan.name}</h3>
-      <p className="pricing-frequency">{plan.frequency}</p>
-      <ul className="pricing-features">
-        {plan.features.map((feature) => (
-          <li key={feature} className="pricing-featureItem">
-            <CheckIcon />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="pricing-priceWrapper">
-        <span className="pricing-price">{plan.prices[activeDuration]}</span>
-        <span className="pricing-pricePeriod">/ month</span>
-      </div>
-    </div>
-  );
-}
 
 export function PricingPlansSection() {
   const [activeDuration, setActiveDuration] = useState<SessionDuration>("1 Hour");
@@ -156,18 +107,19 @@ export function PricingPlansSection() {
       <div className="pricing-container">
         <div className="pricing-heading">
           <h2 id="pricing-heading" className="pricing-title">
-            Pricing Plans
+            {pricingSectionCopy.title}
           </h2>
-          <p className="pricing-subtitle">
-            Choose a plan that fits your family&apos;s schedule
-          </p>
+          <p className="pricing-subtitle">{pricingSectionCopy.subtitle}</p>
         </div>
 
-        <div className="pricing-tabs">
+        <p className="pricing-disclaimer">{pricingSectionCopy.feeDisclaimer}</p>
+
+        <div className="pricing-tabs" role="tablist" aria-label="Session length">
           {sessionDurations.map((label, index) => (
             <button
               key={label}
               type="button"
+              role="tab"
               className={[
                 "pricing-tab",
                 index === 0 && "pricing-tabFirst",
@@ -176,13 +128,14 @@ export function PricingPlansSection() {
               ]
                 .filter(Boolean)
                 .join(" ")}
-              aria-pressed={activeDuration === label}
+              aria-selected={activeDuration === label}
               onClick={() => setActiveDuration(label)}
             >
               {label}
             </button>
           ))}
         </div>
+        <p className="pricing-tabsNote">{pricingSectionCopy.durationTabsNote}</p>
 
         <div
           className="pricing-carouselWrapper"
@@ -195,7 +148,7 @@ export function PricingPlansSection() {
         >
           <div className={`pricing-carouselTrack ${trackAnimation}`}>
             {visiblePlans.map(({ plan, featured, key }) => (
-              <PlanCard
+              <PricingCard
                 key={key}
                 plan={plan}
                 featured={featured}
@@ -221,12 +174,12 @@ export function PricingPlansSection() {
             />
           </button>
           <div className="pricing-dots">
-            {pricingPagePlans.map((_, index) => (
+            {pricingPagePlans.map((plan, index) => (
               <button
-                key={index}
+                key={plan.id}
                 type="button"
                 className={index === activeIndex ? "pricing-dotActive" : "pricing-dot"}
-                aria-label={`Go to plan ${index + 1}`}
+                aria-label={`Go to ${plan.name}`}
                 onClick={() =>
                   goToIndex(index, index > activeIndex ? "left" : "right")
                 }

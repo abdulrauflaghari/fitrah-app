@@ -1,5 +1,11 @@
-import Image from "next/image";
-import { enrichmentPrograms } from "@/content/courses";
+import { courseCatalog } from "@/content/course-catalog";
+import { EnrichmentCourseCard } from "@/components/courses/enrichment-course-card";
+
+const enrichmentCourses = courseCatalog.filter(
+  (course) => course.kind === "enrichment",
+);
+
+const enrichmentDelays = ["0s", "0.08s", "0.16s"] as const;
 
 export function EnrichmentSection() {
   return (
@@ -18,27 +24,12 @@ export function EnrichmentSection() {
         </div>
 
         <div className="enrichment-grid">
-          {enrichmentPrograms.map((program) => (
-            <article
+          {enrichmentCourses.map((program, index) => (
+            <EnrichmentCourseCard
               key={program.id}
-              className="enrichment-card enrichment-show"
-              style={{ transitionDelay: program.delay }}
-            >
-              <div className="enrichment-cardHeader">
-                <Image
-                  src={program.icon}
-                  alt=""
-                  width={36}
-                  height={32}
-                  className="enrichment-icon"
-                />
-                <div className="enrichment-cardHeaderText">
-                  <h3 className="enrichment-cardTitle">{program.title}</h3>
-                  <span className="enrichment-cardAge">{program.age}</span>
-                </div>
-              </div>
-              <p className="enrichment-cardDescription">{program.description}</p>
-            </article>
+              course={program}
+              delay={enrichmentDelays[index] ?? "0s"}
+            />
           ))}
         </div>
       </div>

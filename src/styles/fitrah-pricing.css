@@ -1,0 +1,136 @@
+/* Module F — pricing page enhancements (keeps existing carousel branding) */
+
+.pricing-disclaimer,
+.pricing-tabsNote {
+  color: #e2e8f0;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.pricing-tabsNote {
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.pricing-disclaimer {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(162, 156, 123, 0.45);
+  border-radius: 12px;
+  background: rgba(162, 156, 123, 0.12);
+}
+
+.pricing-duration,
+.pricing-description,
+.pricing-durationHint {
+  color: #e2e8f0;
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pricing-description {
+  max-width: 220px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+.pricing-cardNormal .pricing-duration,
+.pricing-cardNormal .pricing-description,
+.pricing-cardNormal .pricing-durationHint {
+  font-size: 10px;
+  max-width: 180px;
+}
+
+.pricing-pricePending {
+  font-size: 18px !important;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.pricing-priceWrapperPending {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+
+.pricing-enrollBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #a29c7b;
+  color: #a29c7b;
+  background: rgba(162, 156, 123, 0.12);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+.pricing-enrollBtn:hover {
+  background: rgba(162, 156, 123, 0.22);
+  transform: translateY(-2px);
+}
+
+.pricing-enrollBtnFeatured {
+  background: #a29c7b;
+  color: #034845;
+  border-color: #a29c7b;
+}
+
+.pricing-enrollBtnFeatured:hover {
+  opacity: 0.95;
+}
+
+/* Allow cards to grow for description + enroll CTA */
+.pricing-cardFeatured {
+  height: auto !important;
+  min-height: 480px;
+  padding-bottom: 48px !important;
+}
+
+.pricing-cardNormal {
+  height: auto !important;
+  min-height: 360px;
+  padding-bottom: 36px !important;
+}
+
+.pricing-carouselTrack {
+  align-items: stretch;
+}
+
+@media (max-width: 767px) {
+  .pricing-cardFeatured {
+    min-height: 460px;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .pricing-pricePending {
+    font-size: 16px !important;
+  }
+
+  .pricing-enrollBtn {
+    width: 100%;
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing-enrollBtn:hover {
+    transform: none;
+  }
+}

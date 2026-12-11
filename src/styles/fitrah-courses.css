@@ -199,3 +199,604 @@
     transform: none;
   }
 }
+
+.course-detail-content {
+  background-color: #eeece6;
+  width: 100%;
+  padding: 72px 24px 96px;
+}
+
+.course-detail-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.course-detail-fadeUp {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.course-detail-fadeUp.course-detail-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.course-detail-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.course-detail-panel {
+  background-color: #f7f5ef;
+  border: 1px solid rgba(162, 156, 123, 0.35);
+  border-radius: 16px 16px 40px 40px;
+  padding: 28px 24px;
+}
+
+.course-detail-heading {
+  color: #1e2f2e;
+  margin: 0 0 24px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.course-detail-subheading {
+  color: #034845;
+  margin: 0 0 16px;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+}
+
+.course-detail-layout {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .course-detail-layout {
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.2fr);
+    gap: 40px;
+  }
+}
+
+.course-detail-imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 3px solid #a29c7b;
+  border-radius: 16px 16px 48px 48px;
+}
+
+.course-detail-iconWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 200px;
+  padding: 32px 24px;
+  background-color: #a29c7b1a;
+  border-radius: 8px 8px 32px 32px;
+}
+
+.course-detail-age {
+  color: #5a6e6b;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.course-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-detail-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #465150;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.course-detail-description {
+  color: #465150;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.course-detail-meta {
+  color: #5a6e6b;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.course-detail-placeholder {
+  color: #5a6e6b;
+  background-color: rgba(162, 156, 123, 0.12);
+  border-left: 3px solid #a29c7b;
+  border-radius: 0 12px 12px 0;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.course-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.course-detail-ctaPrimary,
+.course-detail-ctaSecondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.course-detail-ctaPrimary {
+  background-color: #a29c7b;
+  color: #034845;
+}
+
+.course-detail-ctaPrimary:hover {
+  transform: translateY(-2px);
+}
+
+.course-detail-ctaSecondary {
+  border: 1px solid #a29c7b;
+  color: #034845;
+  background-color: transparent;
+}
+
+.course-detail-ctaSecondary:hover {
+  background-color: rgba(162, 156, 123, 0.12);
+}
+
+.course-related-section {
+  background-color: #034845;
+  width: 100%;
+  padding: 80px 24px 96px;
+}
+
+.course-related-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1192px;
+  margin: 0 auto;
+}
+
+.course-related-title {
+  color: #f5f5f5;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.course-related-grid {
+  gap: 24px;
+}
+
+.course-related-enrichment {
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .course-detail-content {
+    padding: 56px 20px 72px;
+  }
+
+  .course-detail-panel {
+    padding: 22px 18px;
+  }
+
+  .course-detail-actions {
+    flex-direction: column;
+  }
+
+  .course-detail-ctaPrimary,
+  .course-detail-ctaSecondary {
+    width: 100%;
+  }
+
+  .course-related-section {
+    padding: 64px 20px 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-detail-fadeUp {
+    transition: none;
+  }
+}
+
+.specialized-section {
+  background-color: #eeece6;
+  width: 100%;
+  padding: 80px 24px;
+}
+
+.specialized-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 1192px;
+  margin: 0 auto;
+}
+
+.specialized-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.specialized-title {
+  color: #1e2f2e;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+}
+
+.specialized-subtitle {
+  color: #5a6e6b;
+  margin: 0;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.specialized-grid {
+  width: 100%;
+}
+
+.specialized-grid .programs-card {
+  background-color: #034845;
+}
+
+.tarbiya-planList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarbiya-planItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: rgba(162, 156, 123, 0.12);
+  border-radius: 12px;
+}
+
+.tarbiya-planTitle {
+  color: #034845;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tarbiya-planMeta {
+  color: #5a6e6b;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tarbiya-planBadge {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tarbiya-planBadgeOn {
+  background-color: rgba(3, 72, 69, 0.12);
+  color: #034845;
+}
+
+.tarbiya-planBadgeOff {
+  background-color: rgba(90, 110, 107, 0.15);
+  color: #5a6e6b;
+}
+
+.tarbiya-moduleGrid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .tarbiya-moduleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .tarbiya-moduleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tarbiya-moduleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 18px 16px;
+  border: 1px solid rgba(162, 156, 123, 0.45);
+  border-radius: 12px 12px 28px 28px;
+  background-color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.tarbiya-moduleCardAvailable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.tarbiya-moduleCardActive {
+  border-color: #a29c7b;
+  background-color: rgba(162, 156, 123, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.tarbiya-moduleOrder {
+  color: #a29c7b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tarbiya-moduleTitle {
+  color: #034845;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tarbiya-moduleRange,
+.tarbiya-moduleStatus {
+  color: #5a6e6b;
+  font-size: 13px;
+}
+
+.tarbiya-sessionTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.tarbiya-sessionTab {
+  min-height: 44px;
+  border: 1px solid rgba(162, 156, 123, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: #034845;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tarbiya-sessionTabActive {
+  background-color: #034845;
+  border-color: #034845;
+  color: #f5f5f5;
+}
+
+.tarbiya-sessionTopic {
+  color: #1e2f2e;
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tarbiya-fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.tarbiya-field dt {
+  color: #034845;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tarbiya-field dd {
+  color: #465150;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.tarbiya-fieldPending {
+  margin-top: 0;
+}
+
+.tarbiya-enrollGrid {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (min-width: 700px) {
+  .tarbiya-enrollGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .tarbiya-enrollGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tarbiya-enrollOption {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid rgba(162, 156, 123, 0.45);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tarbiya-enrollOptionActive {
+  border-color: #a29c7b;
+  background-color: rgba(162, 156, 123, 0.18);
+}
+
+.tarbiya-enrollLabel {
+  color: #034845;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.names-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 700px) {
+  .names-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .names-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.names-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 110px;
+  padding: 16px 12px;
+  border: 1px solid rgba(162, 156, 123, 0.4);
+  border-radius: 12px 12px 28px 28px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.names-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.names-cardActive {
+  background-color: rgba(162, 156, 123, 0.18);
+  border-color: #a29c7b;
+}
+
+.names-arabic {
+  color: #034845;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.names-latin {
+  color: #1e2f2e;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.names-order {
+  color: #5a6e6b;
+  font-size: 12px;
+}
+
+.names-detailArabic {
+  color: #034845;
+  margin: 0;
+  font-size: clamp(36px, 6vw, 52px);
+  text-align: center;
+}
+
+.names-detailLatin {
+  color: #1e2f2e;
+  margin: 8px 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .names-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specialized-section {
+    padding: 56px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarbiya-moduleCard,
+  .names-card {
+    transition: none;
+  }
+
+  .tarbiya-moduleCardAvailable:hover,
+  .names-card:hover {
+    transform: none;
+  }
+}
