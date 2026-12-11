@@ -1,28 +1,4 @@
-/* Module F — pricing page enhancements (keeps existing carousel branding) */
-
-.pricing-disclaimer,
-.pricing-tabsNote {
-  color: #e2e8f0;
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.5;
-  opacity: 0.92;
-}
-
-.pricing-tabsNote {
-  margin-top: 12px;
-  margin-bottom: 8px;
-}
-
-.pricing-disclaimer {
-  margin-bottom: 8px;
-  padding: 10px 14px;
-  border: 1px solid rgba(162, 156, 123, 0.45);
-  border-radius: 12px;
-  background: rgba(162, 156, 123, 0.12);
-}
+/* Pricing extras — arched frames + enroll CTA */
 
 .pricing-duration,
 .pricing-description,
@@ -46,19 +22,6 @@
 .pricing-cardNormal .pricing-durationHint {
   font-size: 10px;
   max-width: 180px;
-}
-
-.pricing-pricePending {
-  font-size: 18px !important;
-  line-height: 1.25;
-  text-align: center;
-}
-
-.pricing-priceWrapperPending {
-  max-width: 100%;
-  flex-wrap: wrap;
-  justify-content: center;
-  text-align: center;
 }
 
 .pricing-enrollBtn {
@@ -95,7 +58,7 @@
   opacity: 0.95;
 }
 
-/* Allow cards to grow for description + enroll CTA */
+/* Grow cards enough for description + enroll without losing frame look */
 .pricing-cardFeatured {
   height: auto !important;
   min-height: 480px;
@@ -113,14 +76,15 @@
 }
 
 @media (max-width: 767px) {
+  .pricing-cardNormal {
+    display: none;
+  }
+
   .pricing-cardFeatured {
+    width: min(300px, 85vw);
     min-height: 460px;
     padding-left: 20px !important;
     padding-right: 20px !important;
-  }
-
-  .pricing-pricePending {
-    font-size: 16px !important;
   }
 
   .pricing-enrollBtn {
@@ -132,5 +96,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pricing-enrollBtn:hover {
     transform: none;
+  }
+
+  .pricing-slideOutLeft,
+  .pricing-slideOutRight,
+  .pricing-slideInRight,
+  .pricing-slideInLeft {
+    animation: none;
   }
 }

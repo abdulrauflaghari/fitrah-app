@@ -23,9 +23,8 @@ type PricingCardProps = {
 };
 
 export function PricingCard({ plan, featured, activeDuration }: PricingCardProps) {
-  const durationLabel = plan.classDurationConfirmed
-    ? activeDuration
-    : plan.classDurationPendingLabel;
+  const price = plan.prices[activeDuration];
+  const enrollHref = `${plan.enrollmentHref}?plan=${encodeURIComponent(plan.id)}&name=${encodeURIComponent(plan.name)}&duration=${encodeURIComponent(activeDuration)}&price=${encodeURIComponent(price)}`;
 
   return (
     <article
@@ -38,7 +37,7 @@ export function PricingCard({ plan, featured, activeDuration }: PricingCardProps
       <span className="pricing-badge">{plan.badge}</span>
       <h3 className="pricing-cardTitle">{plan.name}</h3>
       <p className="pricing-frequency">{plan.frequency}</p>
-      <p className="pricing-duration">{durationLabel}</p>
+      <p className="pricing-duration">{activeDuration}</p>
       <p className="pricing-description">{plan.description}</p>
       <ul className="pricing-features">
         {plan.features.map((feature) => (
@@ -48,15 +47,13 @@ export function PricingCard({ plan, featured, activeDuration }: PricingCardProps
           </li>
         ))}
       </ul>
-      <div className="pricing-priceWrapper pricing-priceWrapperPending">
-        <span className="pricing-price pricing-pricePending">{plan.monthlyFee}</span>
+      <div className="pricing-priceWrapper">
+        <span className="pricing-price">{price}</span>
         <span className="pricing-pricePeriod">/ month</span>
       </div>
-      {plan.classDurationConfirmed ? (
-        <p className="pricing-durationHint">Selected length: {activeDuration}</p>
-      ) : null}
+      <p className="pricing-durationHint">Selected length: {activeDuration}</p>
       <Link
-        href={plan.enrollmentHref}
+        href={enrollHref}
         className={
           featured ? "pricing-enrollBtn pricing-enrollBtnFeatured" : "pricing-enrollBtn"
         }

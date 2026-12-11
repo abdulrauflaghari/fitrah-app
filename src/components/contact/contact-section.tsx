@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { HomeNavbar } from "@/components/home/home-navbar";
 import {
   childAgeOptions,
@@ -266,6 +267,7 @@ async function submitViaEmailJs(form: ContactFormState) {
 }
 
 export function ContactSection() {
+  const searchParams = useSearchParams();
   const [form, setForm] = useState<ContactFormState>(initialContactForm);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<Touched>({});
@@ -276,6 +278,26 @@ export function ContactSection() {
   const emailJsReady = isEmailJsConfigured();
   const tarbiyaModuleOptions = useMemo(() => getTarbiyaModuleOptions(), []);
   const showTarbiyaModule = form.interest === TARBIYA_INTEREST_VALUE;
+
+  useEffect(() => {
+    const planName = searchParams.get("name");
+    const duration = searchParams.get("duration");
+    const price = searchParams.get("price");
+    if (!planName && !duration && !price) return;
+
+    const parts = [
+      planName ? `Plan: ${planName}` : null,
+      duration ? `Session length: ${duration}` : null,
+      price ? `Listed fee: ${price} / month` : null,
+    ].filter(Boolean);
+
+    setForm((prev) => ({
+      ...prev,
+      extra: prev.extra.trim()
+        ? prev.extra
+        : `Enrollment interest — ${parts.join(" · ")}`,
+    }));
+  }, [searchParams]);
 
   const updateField = (key: keyof ContactFormState, value: string) => {
     setForm((prev) => {

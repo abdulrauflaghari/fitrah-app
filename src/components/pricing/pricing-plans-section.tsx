@@ -15,7 +15,7 @@ type SlideDirection = "left" | "right";
 
 export function PricingPlansSection() {
   const [activeDuration, setActiveDuration] = useState<SessionDuration>("1 Hour");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(1);
   const [slidePhase, setSlidePhase] = useState<SlidePhase>("idle");
   const [slideDirection, setSlideDirection] = useState<SlideDirection>("left");
   const slidePhaseRef = useRef(slidePhase);
@@ -112,8 +112,6 @@ export function PricingPlansSection() {
           <p className="pricing-subtitle">{pricingSectionCopy.subtitle}</p>
         </div>
 
-        <p className="pricing-disclaimer">{pricingSectionCopy.feeDisclaimer}</p>
-
         <div className="pricing-tabs" role="tablist" aria-label="Session length">
           {sessionDurations.map((label, index) => (
             <button
@@ -135,7 +133,6 @@ export function PricingPlansSection() {
             </button>
           ))}
         </div>
-        <p className="pricing-tabsNote">{pricingSectionCopy.durationTabsNote}</p>
 
         <div
           className="pricing-carouselWrapper"
@@ -149,7 +146,7 @@ export function PricingPlansSection() {
           <div className={`pricing-carouselTrack ${trackAnimation}`}>
             {visiblePlans.map(({ plan, featured, key }) => (
               <PricingCard
-                key={key}
+                key={`${key}-${activeDuration}`}
                 plan={plan}
                 featured={featured}
                 activeDuration={activeDuration}

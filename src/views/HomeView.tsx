@@ -4,7 +4,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { HomeFooter } from "@/components/home/home-footer";
 import { HomeFaqSection } from "@/components/home/faq-section";
 import { MethodologySection } from "@/components/home/methodology-section";
-import { PricingSection } from "@/components/home/pricing-section";
+import { PricingPlansSection as PricingSection } from "@/components/pricing/pricing-plans-section";
 import { ProgramsSection } from "@/components/home/programs-section";
 import { TestimonialSection } from "@/components/home/testimonial-section";
 import { WhatsAppFloat } from "@/components/home/whatsapp-float";

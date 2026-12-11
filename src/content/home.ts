@@ -1,6 +1,5 @@
 import type { Program } from "@/types";
 import {
-  FEE_TO_BE_ANNOUNCED,
   planFeatures as pricingPlanFeatures,
   pricingPagePlans,
 } from "@/content/pricing";
@@ -175,12 +174,12 @@ export const testimonials = [
   },
 ];
 
-/** Home pricing preview — mirrors Nazra plans; fees stay pending. */
-export const homePricingPlans = pricingPagePlans.slice(0, 3).map((plan, index) => ({
+/** Home pricing preview — same carousel plans as /pricing. */
+export const homePricingPlans = pricingPagePlans.map((plan, index) => ({
   id: plan.id,
   name: plan.name,
   frequency: plan.frequency,
-  price: FEE_TO_BE_ANNOUNCED,
+  prices: plan.prices,
   period: "/ month",
   featured: index === 1,
 }));

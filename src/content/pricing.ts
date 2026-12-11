@@ -1,6 +1,5 @@
 /**
- * Pricing page demo data (Strapi-ready).
- * Fees are not client-confirmed — never invent dollar amounts here.
+ * Pricing page + home carousel data (matches fitrah-academy.com).
  */
 
 export const FEE_TO_BE_ANNOUNCED = "Fee to be announced" as const;
@@ -12,12 +11,10 @@ export const pricingHero = {
   scrollLabel: "Explore Our Pricing",
 };
 
-/** Existing session-length tabs on the pricing UI. Fees per length remain pending. */
 export const sessionDurations = ["30 Minutes", "45 Minutes", "1 Hour"] as const;
 
 export type SessionDuration = (typeof sessionDurations)[number];
 
-/** Confirmed plan inclusions already used across the Fitrah site. */
 export const planFeatures = [
   "Live one-on-one classes with certified teachers",
   "Quran, Arabic, and Islamic studies lessons",
@@ -28,124 +25,166 @@ export type PricingPagePlan = {
   id: string;
   name: string;
   frequency: string;
-  /** Shown when a session length is confirmed; otherwise pending label. */
-  classDurationConfirmed: boolean;
-  /** Fallback when duration is not confirmed for this plan. */
-  classDurationPendingLabel: string;
+  badge: string;
   description: string;
   features: string[];
-  monthlyFee: string;
-  badge: string;
+  prices: Record<SessionDuration, string>;
   enrollmentHref: string;
   enrollmentLabel: string;
 };
 
-/**
- * Four Nazra options from Module F.
- * Monthly fees stay pending until the client confirms amounts.
- */
+/** Seven plans from the live Fitrah pricing carousel. */
 export const pricingPagePlans: PricingPagePlan[] = [
   {
-    id: "nazra-2-days",
-    name: "Nazra — 2 Days / Week",
+    id: "monthly",
+    name: "Monthly Plan",
+    frequency: "Full Month Support",
+    badge: "Popular",
+    description:
+      "Full-month support with flexible session length. Ideal for consistent daily progress.",
+    features: planFeatures,
+    prices: {
+      "30 Minutes": "$150",
+      "45 Minutes": "$210",
+      "1 Hour": "$270",
+    },
+    enrollmentHref: "/contact",
+    enrollmentLabel: "Enroll",
+  },
+  {
+    id: "basic",
+    name: "Basic Plan",
+    frequency: "1 Day / Week",
+    badge: "Popular",
+    description:
+      "One focused session each week — a gentle start for busy families.",
+    features: planFeatures,
+    prices: {
+      "30 Minutes": "$20",
+      "45 Minutes": "$30",
+      "1 Hour": "$40",
+    },
+    enrollmentHref: "/contact",
+    enrollmentLabel: "Enroll",
+  },
+  {
+    id: "dual",
+    name: "Dual Plan",
     frequency: "2 Days / Week",
-    classDurationConfirmed: false,
-    classDurationPendingLabel: "Class duration pending confirmation",
+    badge: "Popular",
     description:
-      "Nazra option with classes two days each week. Exact timetable pending confirmation.",
+      "Two days each week to build steady rhythm without overload.",
     features: planFeatures,
-    monthlyFee: FEE_TO_BE_ANNOUNCED,
-    badge: "Nazra",
+    prices: {
+      "30 Minutes": "$40",
+      "45 Minutes": "$60",
+      "1 Hour": "$80",
+    },
     enrollmentHref: "/contact",
     enrollmentLabel: "Enroll",
   },
   {
-    id: "nazra-3-days",
-    name: "Nazra — 3 Days / Week",
+    id: "silver",
+    name: "Silver Plan",
     frequency: "3 Days / Week",
-    classDurationConfirmed: false,
-    classDurationPendingLabel: "Class duration pending confirmation",
+    badge: "Popular",
     description:
-      "Nazra option with classes three days each week. Exact timetable pending confirmation.",
+      "Three weekly sessions for stronger retention and faster progress.",
     features: planFeatures,
-    monthlyFee: FEE_TO_BE_ANNOUNCED,
-    badge: "Nazra",
+    prices: {
+      "30 Minutes": "$60",
+      "45 Minutes": "$90",
+      "1 Hour": "$120",
+    },
     enrollmentHref: "/contact",
     enrollmentLabel: "Enroll",
   },
   {
-    id: "nazra-5-days",
-    name: "Nazra — 5 Days / Week",
+    id: "gold",
+    name: "Gold Plan",
+    frequency: "4 Days / Week",
+    badge: "Popular",
+    description:
+      "Four days each week for serious learners ready to push ahead.",
+    features: planFeatures,
+    prices: {
+      "30 Minutes": "$80",
+      "45 Minutes": "$120",
+      "1 Hour": "$160",
+    },
+    enrollmentHref: "/contact",
+    enrollmentLabel: "Enroll",
+  },
+  {
+    id: "premium",
+    name: "Premium Plan",
     frequency: "5 Days / Week",
-    classDurationConfirmed: false,
-    classDurationPendingLabel: "Class duration pending confirmation",
+    badge: "Popular",
     description:
-      "Nazra option with classes five days each week. Exact timetable pending confirmation.",
+      "Five weekly sessions — near-daily practice with certified teachers.",
     features: planFeatures,
-    monthlyFee: FEE_TO_BE_ANNOUNCED,
-    badge: "Nazra",
+    prices: {
+      "30 Minutes": "$100",
+      "45 Minutes": "$150",
+      "1 Hour": "$200",
+    },
     enrollmentHref: "/contact",
     enrollmentLabel: "Enroll",
   },
   {
-    id: "nazra-weekend",
-    name: "Nazra — Weekend Classes",
-    frequency: "Saturday and Sunday",
-    classDurationConfirmed: false,
-    classDurationPendingLabel: "Class duration pending confirmation",
+    id: "complete",
+    name: "Complete Plan",
+    frequency: "6 Days / Week",
+    badge: "Popular",
     description:
-      "Nazra weekend option with classes on Saturday and Sunday. Exact timetable pending confirmation.",
+      "Six days each week for maximum immersion and rapid growth.",
     features: planFeatures,
-    monthlyFee: FEE_TO_BE_ANNOUNCED,
-    badge: "Nazra",
+    prices: {
+      "30 Minutes": "$120",
+      "45 Minutes": "$180",
+      "1 Hour": "$240",
+    },
     enrollmentHref: "/contact",
     enrollmentLabel: "Enroll",
   },
 ];
 
 export const pricingSectionCopy = {
-  title: "Nazra Pricing Plans",
-  subtitle: "Choose a weekly rhythm that fits your family — fees to be announced",
-  durationTabsNote:
-    "Session length options below are for preference. Monthly fees are pending client confirmation for every length.",
-  feeDisclaimer:
-    "Actual monthly fees have not been confirmed by the client. Cards show “Fee to be announced” until amounts are approved.",
+  title: "Pricing Plans",
+  subtitle: "Choose a plan that fits your family's schedule",
 };
 
 export const includedSection = {
   title: "What's Included in Every Plan",
   subtitle:
-    "Core features already listed across Fitrah Academy programs. Additional inclusions will appear here once confirmed.",
+    "We believe quality Islamic education should be accessible. All our students get access to these core features designed to enhance your learning journey.",
 };
 
-/**
- * Included items drawn from existing Fitrah content (planFeatures + courses features).
- * No new policy promises invented for Module F.
- */
 export const includedFeatures = [
   {
-    title: "Certified Tutors",
+    title: "Certified Al-Azhar Instructors",
     description:
-      "Expert teachers vetted for both Islamic knowledge and their ability to connect with western youth.",
+      "Engaging lessons that encourage participation and critical thinking.",
     icon: "/svg/icon-certified.svg",
     delay: "0s",
   },
   {
-    title: "Live One-on-One Classes",
-    description: planFeatures[0],
+    title: "Flexible Schedule (24/7 Access)",
+    description: "Teachers who are both scholars and compassionate guides.",
     icon: "/svg/icon-group.svg",
     delay: "0.08s",
   },
   {
-    title: "Structured Curriculum",
+    title: "Interactive Quranic Tools",
     description:
-      "A progressive path from basics to advanced levels with clear milestones and regular progress reports.",
+      "Interactive tools that make Quran learning engaging and effective.",
     icon: "/svg/icon-curriculum.svg",
     delay: "0.16s",
   },
   {
-    title: "Flexible Scheduling",
-    description: planFeatures[2],
+    title: "Holistic Islamic Development",
+    description:
+      "Focusing on spiritual, intellectual, and character growth.",
     icon: "/svg/icon-book.svg",
     delay: "0.24s",
   },
